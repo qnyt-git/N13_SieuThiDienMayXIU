@@ -611,7 +611,7 @@ public class BanHangGUI extends JPanel {
         spnSoLuongDat.setFont(new Font("Arial", Font.PLAIN, 13));
         spnSoLuongDat.setPreferredSize(new Dimension(70, 34));
 
-        JButton btnThemVaoGHDat = taoNut("Thêm vào giỏ hàng ➔", new Color(14, 98, 195), Color.WHITE);
+        JButton btnThemVaoGHDat = taoNut("Thêm vào giỏ hàng", new Color(14, 98, 195), Color.WHITE);
         btnThemVaoGHDat.setPreferredSize(new Dimension(170, 34));
 
         JPanel panelNutThem = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
@@ -856,7 +856,7 @@ public class BanHangGUI extends JPanel {
                 Math.max(0, tinhTongTien() - tinhTienGiam())));
     }
 
-    // ==================== TAI DANH SACH SAN PHAM ====================
+ // ==================== TAI DANH SACH SAN PHAM ====================
 
     private void taiDanhSachSanPham() {
 
@@ -866,19 +866,19 @@ public class BanHangGUI extends JPanel {
             danhSachSanPham = new ArrayList<>();
         }
 
-        danhSachSanPhamHienThi = new ArrayList<>(
-                danhSachSanPham
-        );
-        danhSachSanPhamDatHienThi = new ArrayList<>(
-                danhSachSanPham
-        );
+        if (txtTimKiem != null && !txtTimKiem.getText().trim().isEmpty()) {
+            timKiemSanPham();
+        } else {
+            danhSachSanPhamHienThi = new ArrayList<>();
+            hienThiDanhSachSanPham(danhSachSanPhamHienThi);
+        }
 
-        hienThiDanhSachSanPham(
-                danhSachSanPhamHienThi
-        );
-        hienThiDanhSachSanPhamDat(
-                danhSachSanPhamDatHienThi
-        );
+        if (txtTimKiemDat != null && !txtTimKiemDat.getText().trim().isEmpty()) {
+            timKiemSanPhamDat();
+        } else {
+            danhSachSanPhamDatHienThi = new ArrayList<>();
+            hienThiDanhSachSanPhamDat(danhSachSanPhamDatHienThi);
+        }
     }
 
     // ==================== HIEN THI SAN PHAM ====================
@@ -932,6 +932,11 @@ public class BanHangGUI extends JPanel {
 
         danhSachSanPhamHienThi = new ArrayList<>();
 
+        if (tuKhoa.isEmpty()) {
+            hienThiDanhSachSanPham(danhSachSanPhamHienThi);
+            return;
+        }
+
         for (SanPham sp : danhSachSanPham) {
 
             if (sp == null) {
@@ -966,6 +971,12 @@ public class BanHangGUI extends JPanel {
     private void timKiemSanPhamDat() {
         String tuKhoa = txtTimKiemDat.getText().trim().toLowerCase();
         danhSachSanPhamDatHienThi = new ArrayList<>();
+
+        if (tuKhoa.isEmpty()) {
+            hienThiDanhSachSanPhamDat(danhSachSanPhamDatHienThi);
+            return;
+        }
+
         for (SanPham sp : danhSachSanPham) {
             if (sp == null) continue;
             String maSP = sp.getMaSanPham() == null ? "" : sp.getMaSanPham().toLowerCase();

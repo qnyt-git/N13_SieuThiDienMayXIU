@@ -22,7 +22,7 @@ public class ConnectDB {
                 String password = "sapassword";
 
                 con = DriverManager.getConnection(url, user, password);
-                System.out.println("Kết nối SQL Server thành công!");
+//                System.out.println("Kết nối SQL Server thành công!");
             }
         } catch (ClassNotFoundException | SQLException e) {
             e.printStackTrace();
