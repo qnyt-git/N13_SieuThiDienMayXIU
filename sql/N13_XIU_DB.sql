@@ -122,7 +122,7 @@ CREATE TABLE PhieuNhapKho (
     maNhanVien VARCHAR(20) NOT NULL,
     maNCC VARCHAR(20) NOT NULL,
     lyDoNhap NVARCHAR(255),
-    trangThai VARCHAR(50) NOT NULL,
+    trangThai NVARCHAR(50) NOT NULL,
     CONSTRAINT FK_PhieuNhap_NhanVien FOREIGN KEY (maNhanVien) REFERENCES NhanVien(maNhanVien),
     CONSTRAINT FK_PhieuNhap_NCC FOREIGN KEY (maNCC) REFERENCES NhaCungCap(maNCC)
 );
@@ -284,11 +284,11 @@ INSERT INTO KhuyenMai VALUES
 GO
 
 INSERT INTO SanPham VALUES 
-('SP01', N'Tủ lạnh Panasonic Inverter', 'NCC01', N'Nhật Bản',12000000, 15, N'2 năm', N'Tủ lạnh tiết kiệm điện', 'SAN_PHAM_MOI'),
-('SP02', N'Laptop Acer Aspire 5', 'NCC02', N'Trung Quốc',15500000, 10, N'1 năm', N'Laptop văn phòng', 'DANG_BAN'),
-('SP03', N'Tivi Samsung 55 inch', 'NCC03', N'Hàn Quốc',18000000, 8, N'2 năm', N'Tivi 4K sắc nét', 'DANG_BAN'),
-('SP04', N'Máy giặt LG Inverter', 'NCC04', N'Việt Nam',9500000, 12, N'2 năm', N'Máy giặt cửa ngang', 'SAN_PHAM_MOI'),
-('SP05', N'Lò vi sóng Toshiba', 'NCC05', N'Trung Quốc',2500000, 20, N'1 năm', N'Lò vi sóng có nướng', 'HET_HANG');
+('SP001', N'Tủ lạnh Panasonic Inverter', 'NCC01', N'Nhật Bản',12000000, 15, N'2 năm', N'Tủ lạnh tiết kiệm điện', 'SAN_PHAM_MOI'),
+('SP002', N'Laptop Acer Aspire 5', 'NCC02', N'Trung Quốc',15500000, 10, N'1 năm', N'Laptop văn phòng', 'DANG_BAN'),
+('SP003', N'Tivi Samsung 55 inch', 'NCC03', N'Hàn Quốc',18000000, 8, N'2 năm', N'Tivi 4K sắc nét', 'DANG_BAN'),
+('SP004', N'Máy giặt LG Inverter', 'NCC04', N'Việt Nam',9500000, 12, N'2 năm', N'Máy giặt cửa ngang', 'SAN_PHAM_MOI'),
+('SP005', N'Lò vi sóng Toshiba', 'NCC05', N'Trung Quốc',2500000, 20, N'1 năm', N'Lò vi sóng có nướng', 'HET_HANG');
 GO
 
 INSERT INTO SanPham (maSanPham, tenSanPham, maNCC, noiSanXuat, giaBan, soLuongTon, thoiHanBaoHanh, moTaSanPham, trangThai) VALUES
@@ -1365,19 +1365,19 @@ INSERT INTO PhieuBaoHanh VALUES
 GO
 
 INSERT INTO ChiTietPhieuNhapKho VALUES 
-('PNK01', 'SP01', 5, 11000000),
-('PNK02', 'SP02', 4, 14000000),
-('PNK03', 'SP03', 3, 17000000),
-('PNK04', 'SP04', 6, 9000000),
-('PNK05', 'SP05', 10, 2300000);
+('PNK01', 'SP001', 5, 11000000),
+('PNK02', 'SP002', 4, 14000000),
+('PNK03', 'SP003', 3, 17000000),
+('PNK04', 'SP004', 6, 9000000),
+('PNK05', 'SP005', 10, 2300000);
 GO
 
 INSERT INTO ChiTietPhieuDatHang VALUES 
-('PDH01', 'SP01', 1, 12000000),
-('PDH02', 'SP02', 1, 15500000),
-('PDH03', 'SP03', 1, 18000000),
-('PDH04', 'SP04', 2, 9500000),
-('PDH05', 'SP05', 3, 2500000);
+('PDH01', 'SP001', 1, 12000000),
+('PDH02', 'SP002', 1, 15500000),
+('PDH03', 'SP003', 1, 18000000),
+('PDH04', 'SP004', 2, 9500000),
+('PDH05', 'SP005', 3, 2500000);
 GO
 
 -- Đã bỏ giá trị maNCC khỏi câu lệnh INSERT INTO HoaDon
@@ -1390,17 +1390,17 @@ INSERT INTO HoaDon VALUES
 GO
 
 INSERT INTO ChiTietHoaDon VALUES 
-('HD01', 'SP02', 1, 15500000, 0.10),
-('HD02', 'SP05', 3, 2500000, 0.08),
-('HD03', 'SP01', 1, 12000000, 0.10),
-('HD04', 'SP04', 2, 9500000, 0.10),
-('HD05', 'SP03', 1, 18000000, 0.10);
+('HD01', 'SP002', 1, 15500000, 0.10),
+('HD02', 'SP005', 3, 2500000, 0.08),
+('HD03', 'SP001', 1, 12000000, 0.10),
+('HD04', 'SP004', 2, 9500000, 0.10),
+('HD05', 'SP003', 1, 18000000, 0.10);
 GO
 
 INSERT INTO ChiTietPhieuBaoHanh VALUES 
-('PBH01', 'SP01', N'Lỗi nguồn', N'Kiểm tra bo mạch chính'),
-('PBH02', 'SP02', N'Hỏng bàn phím', N'Thay bàn phím mới'),
-('PBH03', 'SP03', N'Mất nguồn', N'Sửa chữa nguồn'),
-('PBH04', 'SP04', N'Kẹt lồng giặt', N'Vệ sinh và sửa lồng'),
-('PBH05', 'SP05', N'Không nóng', N'Thay cầu chì nhiệt');
+('PBH01', 'SP001', N'Lỗi nguồn', N'Kiểm tra bo mạch chính'),
+('PBH02', 'SP002', N'Hỏng bàn phím', N'Thay bàn phím mới'),
+('PBH03', 'SP003', N'Mất nguồn', N'Sửa chữa nguồn'),
+('PBH04', 'SP004', N'Kẹt lồng giặt', N'Vệ sinh và sửa lồng'),
+('PBH05', 'SP005', N'Không nóng', N'Thay cầu chì nhiệt');
 GO
