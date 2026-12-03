@@ -193,6 +193,7 @@ public class NhanVienGUI extends JPanel {
         JTextField txtSdt = new JTextField(sua ? nvCu.getSoDienThoai() : "", 22);
         JDateChooser txtNgaySinh = new JDateChooser();
         txtNgaySinh.setDateFormatString("dd/MM/yyyy");
+        ((JTextField) txtNgaySinh.getDateEditor().getUiComponent()).setEditable(false);
         if (sua && nvCu.getNgaySinh() != null) txtNgaySinh.setDate(java.sql.Date.valueOf(nvCu.getNgaySinh()));
         else txtNgaySinh.setDate(java.sql.Date.valueOf(LocalDate.now().minusYears(18)));
         JTextField txtTrinhDo = new JTextField(sua ? nvCu.getTrinhDoHocVan() : "", 22);

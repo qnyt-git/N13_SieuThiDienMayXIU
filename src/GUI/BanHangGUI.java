@@ -751,12 +751,19 @@ public class BanHangGUI extends JPanel {
 
     private void taiDanhSachKhuyenMai() {
         if (cboKhuyenMai == null) return;
+
+        KhuyenMai kmDangChon = (KhuyenMai) cboKhuyenMai.getSelectedItem();
         cboKhuyenMai.removeAllItems();
         cboKhuyenMai.addItem(null);
+
         LocalDateTime now = LocalDateTime.now();
         List<KhuyenMai> danhSach = banHangBUS.getDanhSachKhuyenMai();
-        if (danhSach == null) return;
+        if (danhSach == null) {
+            capNhatTongTien();
+            return;
+        }
 
+        KhuyenMai mucChonLai = null;
         for (KhuyenMai km : danhSach) {
             if (km == null || !km.isTrangThai()
                     || km.getThoiGianBatDau() == null
@@ -764,12 +771,23 @@ public class BanHangGUI extends JPanel {
                 continue;
             }
 
-            // Cho phep ap dung trong ca ngay bat dau va ngay ket thuc.
-            boolean dungThoiGian = !now.isAfter(km.getThoiGianKetThuc());
-            if (dungThoiGian && km.getGiaTriGiam() > 0) {
+            // Kiem tra ca moc bat dau lan moc ket thuc de loai bo khuyen mai chua toi han hoac het han
+            boolean daBatDau = !now.isBefore(km.getThoiGianBatDau());
+            boolean chuaKetThuc = !now.isAfter(km.getThoiGianKetThuc());
+            if (daBatDau && chuaKetThuc && km.getGiaTriGiam() > 0) {
                 cboKhuyenMai.addItem(km);
+                if (kmDangChon != null
+                        && km.getMaKhuyenMai() != null
+                        && km.getMaKhuyenMai().equals(kmDangChon.getMaKhuyenMai())) {
+                    mucChonLai = km;
+                }
             }
         }
+
+        if (mucChonLai != null) {
+            cboKhuyenMai.setSelectedItem(mucChonLai);
+        }
+        capNhatTongTien();
     }
 
     private void taiDanhSachPhieuDatCho() {
@@ -856,7 +874,7 @@ public class BanHangGUI extends JPanel {
                 Math.max(0, tinhTongTien() - tinhTienGiam())));
     }
 
- // ==================== TAI DANH SACH SAN PHAM ====================
+    // ==================== TAI DANH SACH SAN PHAM ====================
 
     private void taiDanhSachSanPham() {
 
@@ -1367,13 +1385,14 @@ public class BanHangGUI extends JPanel {
                 dialogIn.setVisible(true);
             }
 
-            // Xoa gio hang sau khi thanh toan thanh cong
+            // Xoa gio hang va lam moi khuyen mai sau khi thanh toan thanh cong
             gioHang.clear();
-
+            cboKhuyenMai.setSelectedItem(null);
             capNhatBangGioHang();
 
-            // Tai lai danh sach san pham va phieu dat hang
+            // Tai lai danh sach san pham, khuyen mai va phieu dat hang
             taiDanhSachSanPham();
+            taiDanhSachKhuyenMai();
             taiDanhSachPhieuDatCho();
             tabPhieuDatHang.taiDuLieu();
             tabHoaDon.taiDuLieu();
