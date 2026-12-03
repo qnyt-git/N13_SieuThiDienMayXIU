@@ -268,6 +268,21 @@ INSERT INTO KhuyenMai VALUES
 ('KM05', N'Mừng Quốc Khánh', '2026-09-01 00:00:00', '2026-09-05 23:59:59', 200000.00, 0);
 GO
 
+-- Khuyến mãi đang diễn ra / sắp diễn ra: ngày tính theo thời điểm chạy script nên luôn còn hiệu lực
+-- (KM01 -> KM05 ở trên là dữ liệu cũ, đã hết hạn, giữ lại vì các hóa đơn mẫu đang tham chiếu).
+-- Quy ước giá trị giảm: <= 1 là phần trăm dạng thập phân (0.10 = 10%), từ trên 1 đến 100 là phần trăm,
+-- trên 100 là số tiền giảm trực tiếp (VNĐ).
+INSERT INTO KhuyenMai VALUES 
+('KM06', N'Khuyến mãi cuối năm', DATEADD(DAY, -1, CAST(CAST(GETDATE() AS DATE) AS DATETIME2)),
+ DATEADD(SECOND, -1, DATEADD(DAY, 45, CAST(CAST(GETDATE() AS DATE) AS DATETIME2))), 0.10, 1),
+('KM07', N'Giảm trực tiếp 500K', CAST(CAST(GETDATE() AS DATE) AS DATETIME2),
+ DATEADD(SECOND, -1, DATEADD(DAY, 30, CAST(CAST(GETDATE() AS DATE) AS DATETIME2))), 500000.00, 1),
+('KM08', N'Flash sale cuối tuần', CAST(CAST(GETDATE() AS DATE) AS DATETIME2),
+ DATEADD(SECOND, -1, DATEADD(DAY, 7, CAST(CAST(GETDATE() AS DATE) AS DATETIME2))), 0.05, 1),
+('KM09', N'Chào xuân (sắp diễn ra)', DATEADD(DAY, 60, CAST(CAST(GETDATE() AS DATE) AS DATETIME2)),
+ DATEADD(SECOND, -1, DATEADD(DAY, 90, CAST(CAST(GETDATE() AS DATE) AS DATETIME2))), 0.15, 1);
+GO
+
 INSERT INTO SanPham VALUES 
 ('SP01', N'Tủ lạnh Panasonic Inverter', 'NCC01', N'Nhật Bản',12000000, 15, N'2 năm', N'Tủ lạnh tiết kiệm điện', 'SAN_PHAM_MOI'),
 ('SP02', N'Laptop Acer Aspire 5', 'NCC02', N'Trung Quốc',15500000, 10, N'1 năm', N'Laptop văn phòng', 'DANG_BAN'),
