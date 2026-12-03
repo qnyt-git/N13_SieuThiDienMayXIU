@@ -164,12 +164,17 @@ public class KhuyenMaiGUI extends JPanel {
         JTextField txtMa = new JTextField(sua ? kmCu.getMaKhuyenMai() : khuyenMaiDAO.taoMaMoi(), 22);
         txtMa.setEditable(false);
         JTextField txtTen = new JTextField(sua ? kmCu.getTenKhuyenMai() : "", 22);
+        
         JDateChooser txtBatDau = new JDateChooser();
         txtBatDau.setDateFormatString("dd/MM/yyyy");
+        ((JTextField) txtBatDau.getDateEditor().getUiComponent()).setEditable(false);
         txtBatDau.setDate(sua && kmCu.getThoiGianBatDau() != null ? java.sql.Date.valueOf(kmCu.getThoiGianBatDau().toLocalDate()) : java.sql.Date.valueOf(LocalDate.now()));
+
         JDateChooser txtKetThuc = new JDateChooser();
         txtKetThuc.setDateFormatString("dd/MM/yyyy");
+        ((JTextField) txtKetThuc.getDateEditor().getUiComponent()).setEditable(false);
         txtKetThuc.setDate(sua && kmCu.getThoiGianKetThuc() != null ? java.sql.Date.valueOf(kmCu.getThoiGianKetThuc().toLocalDate()) : java.sql.Date.valueOf(LocalDate.now().plusDays(7)));
+        
         JTextField txtGiaTri = new JTextField(sua ? String.valueOf(kmCu.getGiaTriGiam()) : "", 22);
         JComboBox<String> cboTrangThai = new JComboBox<>(new String[]{"Đang diễn ra", "Đã kết thúc"});
         cboTrangThai.setSelectedItem(sua && kmCu.isTrangThai() ? "Đang diễn ra" : "Đã kết thúc");

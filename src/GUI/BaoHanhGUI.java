@@ -97,8 +97,12 @@ public class BaoHanhGUI extends JPanel {
         hienThiKhachHang(kh); hienThiSanPham(sp);
         JTextField tinhTrang = new JTextField(22), noiDung = new JTextField(22);
         JDateChooser ngayNhan = new JDateChooser(), ngayHen = new JDateChooser();
-        ngayNhan.setDateFormatString("dd/MM/yyyy"); ngayHen.setDateFormatString("dd/MM/yyyy");
-        ngayNhan.setDate(new Date()); ngayHen.setDate(Date.from(LocalDateTime.now().plusDays(3).atZone(ZoneId.systemDefault()).toInstant()));
+        ngayNhan.setDateFormatString("dd/MM/yyyy");
+        ngayHen.setDateFormatString("dd/MM/yyyy");
+        ((JTextField) ngayNhan.getDateEditor().getUiComponent()).setEditable(false);
+        ((JTextField) ngayHen.getDateEditor().getUiComponent()).setEditable(false);
+        ngayNhan.setDate(new Date());
+        ngayHen.setDate(Date.from(LocalDateTime.now().plusDays(3).atZone(ZoneId.systemDefault()).toInstant()));
         JComboBox<TrangThaiPhieuBaoHanh> trangThai = new JComboBox<>(TrangThaiPhieuBaoHanh.values());
 
         if (sua) {

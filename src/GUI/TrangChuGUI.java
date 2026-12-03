@@ -110,12 +110,11 @@ public class TrangChuGUI extends JFrame {
         taoItem(mnuHeThong, "Trang chủ", "TRANG_CHU", "Trang chủ");
         mnuHeThong.addSeparator();
 
-        JMenuItem doiMatKhau = new JMenuItem("Đổi mật khẩu");
+//        JMenuItem doiMatKhau = new JMenuItem("Đổi mật khẩu");
         JMenuItem dangXuat = new JMenuItem("Đăng xuất");
         JMenuItem thoat = new JMenuItem("Thoát chương trình");
 
-        mnuHeThong.add(doiMatKhau);
-        mnuHeThong.addSeparator();
+//        mnuHeThong.add(doiMatKhau);
         mnuHeThong.add(dangXuat);
         mnuHeThong.add(thoat);
 

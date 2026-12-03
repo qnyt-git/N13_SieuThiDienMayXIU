@@ -1,11 +1,13 @@
 package ENTITY;
 
+import java.util.Objects;
+
 public class NhaCungCap {
 
 	private String maNCC;		
     private String tenNCC;			// tên công ty
     private String tenThuongHieu; 	// panasonic, acer,.....
-    private String diaChi;			// địa chỉ công ty
+	private String diaChi;			// địa chỉ công ty
     private String soDienThoai;		
     private String email;
     private boolean trangThai; 		// còn hợp tác - tạm dừng
@@ -71,5 +73,20 @@ public class NhaCungCap {
 				+ diaChi + ", soDienThoai=" + soDienThoai + ", email=" + email + ", trangThai=" + trangThai + "]";
 	}
 
-    
+	@Override
+	public int hashCode() {
+		return Objects.hash(maNCC);
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj)
+			return true;
+		if (obj == null)
+			return false;
+		if (getClass() != obj.getClass())
+			return false;
+		NhaCungCap other = (NhaCungCap) obj;
+		return Objects.equals(maNCC, other.maNCC);
+	}
 }
