@@ -441,6 +441,30 @@ public class HoaDonDAO implements IDAO<HoaDon> {
             }
         }
     }
+    
+    public List<KhachHang> getKhachHangDaMua() {
+        List<KhachHang> result = new ArrayList<>();
+        Map<String, KhachHang> khMap = new HashMap<>();
+        for (KhachHang k : new KhachHangDAO().getAll()) {
+            khMap.put(k.getMaKhachHang(), k);
+        }
+
+        String sql = "SELECT DISTINCT maKhachHang FROM HoaDon WHERE maKhachHang IS NOT NULL";
+        try (Connection con = ConnectDB.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                KhachHang kh = khMap.get(rs.getString("maKhachHang"));
+                if (kh != null) {
+                    result.add(kh);
+                }
+            }
+        } catch (Exception e) {
+            lastError = e.getMessage();
+            e.printStackTrace();
+        }
+        return result;
+    }
 
     // ===================== INSERT =====================
 

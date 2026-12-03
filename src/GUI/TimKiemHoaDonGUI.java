@@ -3,16 +3,16 @@ package GUI;
 import BUS.HoaDonBUS;
 import ENTITY.ChiTietHoaDon;
 import ENTITY.HoaDon;
+import com.toedter.calendar.JDateChooser;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
-import java.time.format.DateTimeParseException;
 import java.text.DecimalFormat;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -23,11 +23,10 @@ public class TimKiemHoaDonGUI extends JPanel {
 
     private JTextField txtMaHoaDon;
     private JTextField txtKhachHang;
-    private JTextField txtTuNgay;
-    private JTextField txtDenNgay;
+    private JDateChooser dcTuNgay;
+    private JDateChooser dcDenNgay;
     private JTable tblHoaDon;
     private DefaultTableModel model;
-    private final DateTimeFormatter dinhDangNgay = DateTimeFormatter.ofPattern("yyyy-MM-dd");
 
     public TimKiemHoaDonGUI() {
         setLayout(new BorderLayout(10, 12));
@@ -51,15 +50,13 @@ public class TimKiemHoaDonGUI extends JPanel {
 
         txtMaHoaDon = new JTextField(15);
         txtKhachHang = new JTextField(15);
-        txtTuNgay = new JTextField(10);
-        txtDenNgay = new JTextField(10);
-        txtTuNgay.setToolTipText("Nhập ngày theo dạng yyyy-MM-dd");
-        txtDenNgay.setToolTipText("Nhập ngày theo dạng yyyy-MM-dd");
+        dcTuNgay = taoDateChooser();
+        dcDenNgay = taoDateChooser();
 
         themTruong(pnlTimKiem, g, 0, 0, "Mã hóa đơn:", txtMaHoaDon);
         themTruong(pnlTimKiem, g, 0, 2, "Khách hàng:", txtKhachHang);
-        themTruong(pnlTimKiem, g, 1, 0, "Từ ngày:", txtTuNgay);
-        themTruong(pnlTimKiem, g, 1, 2, "Đến ngày:", txtDenNgay);
+        themTruong(pnlTimKiem, g, 1, 0, "Từ ngày:", dcTuNgay);
+        themTruong(pnlTimKiem, g, 1, 2, "Đến ngày:", dcDenNgay);
 
         JButton btnTim = taoNut("Tìm kiếm");
         JButton btnLamMoi = new JButton("Làm mới");
@@ -67,14 +64,20 @@ public class TimKiemHoaDonGUI extends JPanel {
         pnlNut.setOpaque(false);
         pnlNut.add(btnLamMoi);
         pnlNut.add(btnTim);
-        g.gridx = 4; g.gridy = 1; g.gridwidth = 2; g.weightx = 0;
+        g.gridx = 4;
+        g.gridy = 1;
+        g.gridwidth = 2;
+        g.weightx = 0;
         pnlTimKiem.add(pnlNut, g);
 
         model = new DefaultTableModel(new Object[]{
                 "Mã hóa đơn", "Khách hàng", "Nhân viên", "Ngày lập",
                 "Phương thức thanh toán", "Trạng thái"
         }, 0) {
-            @Override public boolean isCellEditable(int row, int column) { return false; }
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
         };
         tblHoaDon = new JTable(model);
         tblHoaDon.setRowHeight(27);
@@ -94,26 +97,47 @@ public class TimKiemHoaDonGUI extends JPanel {
         btnLamMoi.addActionListener(e -> {
             txtMaHoaDon.setText("");
             txtKhachHang.setText("");
-            txtTuNgay.setText("");
-            txtDenNgay.setText("");
+            dcTuNgay.setDate(null);
+            dcDenNgay.setDate(null);
             taiDuLieu(hoaDonBUS.getAll());
         });
         btnChiTiet.addActionListener(e -> xemChiTiet());
         tblHoaDon.addMouseListener(new java.awt.event.MouseAdapter() {
-            @Override public void mouseClicked(java.awt.event.MouseEvent e) {
-                if (e.getClickCount() == 2) xemChiTiet();
+            @Override
+            public void mouseClicked(java.awt.event.MouseEvent e) {
+                if (e.getClickCount() == 2) {
+                    xemChiTiet();
+                }
             }
         });
 
         taiDuLieu(hoaDonBUS.getAll());
     }
 
+    private JDateChooser taoDateChooser() {
+        JDateChooser chooser = new JDateChooser();
+        chooser.setDateFormatString("dd/MM/yyyy");
+        ((JTextField) chooser.getDateEditor().getUiComponent()).setEditable(false);
+        return chooser;
+    }
+
+    private LocalDate toLocalDate(JDateChooser chooser) {
+        if (chooser == null || chooser.getDate() == null) {
+            return null;
+        }
+        return chooser.getDate().toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+    }
+
     private void themTruong(JPanel p, GridBagConstraints g, int row, int col,
-                            String ten, JTextField txt) {
-        g.gridy = row; g.gridx = col; g.weightx = 0; g.gridwidth = 1;
+                            String ten, JComponent comp) {
+        g.gridy = row;
+        g.gridx = col;
+        g.weightx = 0;
+        g.gridwidth = 1;
         p.add(new JLabel(ten), g);
-        g.gridx = col + 1; g.weightx = 1;
-        p.add(txt, g);
+        g.gridx = col + 1;
+        g.weightx = 1;
+        p.add(comp, g);
     }
 
     private JButton taoNut(String ten) {
@@ -143,18 +167,11 @@ public class TimKiemHoaDonGUI extends JPanel {
     private void timKiem() {
         String ma = txtMaHoaDon.getText().trim().toLowerCase();
         String tenKH = txtKhachHang.getText().trim().toLowerCase();
-        LocalDate tuNgay = null;
-        LocalDate denNgay = null;
+        LocalDate tuNgay = toLocalDate(dcTuNgay);
+        LocalDate denNgay = toLocalDate(dcDenNgay);
 
-        try {
-            if (!txtTuNgay.getText().trim().isEmpty()) tuNgay = LocalDate.parse(txtTuNgay.getText().trim(), dinhDangNgay);
-            if (!txtDenNgay.getText().trim().isEmpty()) denNgay = LocalDate.parse(txtDenNgay.getText().trim(), dinhDangNgay);
-            if (tuNgay != null && denNgay != null && denNgay.isBefore(tuNgay)) {
-                JOptionPane.showMessageDialog(this, "Đến ngày không được trước Từ ngày!");
-                return;
-            }
-        } catch (DateTimeParseException ex) {
-            JOptionPane.showMessageDialog(this, "Ngày phải đúng định dạng yyyy-MM-dd (ví dụ 2026-11-08).");
+        if (tuNgay != null && denNgay != null && denNgay.isBefore(tuNgay)) {
+            JOptionPane.showMessageDialog(this, "Đến ngày không được trước Từ ngày!");
             return;
         }
 
@@ -170,10 +187,14 @@ public class TimKiemHoaDonGUI extends JPanel {
             boolean dungTuNgay = tuNgay == null || (ngayLap != null && !ngayLap.isBefore(tuNgay));
             boolean dungDenNgay = denNgay == null || (ngayLap != null && !ngayLap.isAfter(denNgay));
 
-            if (dungMa && dungTen && dungTuNgay && dungDenNgay) ketQua.add(hd);
+            if (dungMa && dungTen && dungTuNgay && dungDenNgay) {
+                ketQua.add(hd);
+            }
         }
         taiDuLieu(ketQua);
-        if (ketQua.isEmpty()) JOptionPane.showMessageDialog(this, "Không tìm thấy hóa đơn phù hợp.");
+        if (ketQua.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Không tìm thấy hóa đơn phù hợp.");
+        }
     }
 
     private void xemChiTiet() {
@@ -188,7 +209,10 @@ public class TimKiemHoaDonGUI extends JPanel {
 
         String[] cot = {"Mã sản phẩm", "Tên sản phẩm", "Số lượng", "Đơn giá", "VAT", "Thành tiền"};
         DefaultTableModel modelCT = new DefaultTableModel(cot, 0) {
-            @Override public boolean isCellEditable(int row, int column) { return false; }
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
         };
         DecimalFormat tien = new DecimalFormat("#,##0.##");
         double tong = 0;
@@ -198,8 +222,10 @@ public class TimKiemHoaDonGUI extends JPanel {
             modelCT.addRow(new Object[]{
                     ct.getMaSanPham() == null ? "" : ct.getMaSanPham().getMaSanPham(),
                     ct.getMaSanPham() == null ? "" : ct.getMaSanPham().getTenSanPham(),
-                    ct.getSoLuong(), tien.format(ct.getDonGia()),
-                    (ct.getThueVAT() * 100) + "%", tien.format(thanhTien)
+                    ct.getSoLuong(),
+                    tien.format(ct.getDonGia()),
+                    (ct.getThueVAT() * 100) + "%",
+                    tien.format(thanhTien)
             });
         }
 

@@ -219,7 +219,7 @@ public class PhanCaGUI extends JPanel {
         }
 
         JDateChooser txtNgayLam = new JDateChooser();
-        txtNgayLam.setDateFormatString("dd/MM/yyyy");
+        ((JTextField) txtNgayLam.getDateEditor().getUiComponent()).setEditable(false);
         txtNgayLam.setDate(sua && pcCu.getNgayLam() != null ? java.sql.Date.valueOf(pcCu.getNgayLam()) : java.sql.Date.valueOf(LocalDate.now()));
         JComboBox<TrangThaiPhanCa> cboTrangThai = new JComboBox<>(TrangThaiPhanCa.values());
         if (sua && pcCu.getTrangThai() != null) cboTrangThai.setSelectedItem(pcCu.getTrangThai());
